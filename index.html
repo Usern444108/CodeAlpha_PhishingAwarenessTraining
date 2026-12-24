@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Awareness Training</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 820px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #f4f6f8;
+      color: #222;
+      line-height: 1.5;
+    }
+    .top {
+      background: #fff;
+      border: 1px solid #d5dce3;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .top h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .tabs {
+      margin-bottom: 16px;
+    }
+    .tabs button {
+      padding: 8px 12px;
+      margin: 0 6px 6px 0;
+      border: 1px solid #888;
+      background: #fff;
+      cursor: pointer;
+    }
+    .tabs button.active {
+      background: #222;
+      color: #fff;
+    }
+    .panel {
+      display: none;
+      background: #fff;
+      border: 1px solid #d5dce3;
+      padding: 18px;
+    }
+    .panel.active {
+      display: block;
+    }
+    .sample-mail {
+      background: #fafafa;
+      border-left: 3px solid #c0392b;
+      padding: 12px;
+      margin: 12px 0;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    .q-box {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    #scoreOutput {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    <h1>Phishing Awareness Training</h1>
+    <div>CodeAlpha Internship - Task 2 | Notes &amp; Quick Self-Check</div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="openTab('basics', this)">Basics</button>
+    <button onclick="openTab('signs', this)">Red Flags</button>
+    <button onclick="openTab('mail', this)">Sample Mail</button>
+    <button onclick="openTab('tips', this)">Safety Tips</button>
+    <button onclick="openTab('test', this)">Quiz</button>
+  </div>
+
+  <div id="basics" class="panel active">
+    <h2>Basics</h2>
+    <p>Phishing attacks impersonate trusted banks, HR teams, or IT departments to steal credentials, OTPs, or financial data.</p>
+    <ul>
+      <li><b>Email phishing:</b> Fake login portals or malicious attachments.</li>
+      <li><b>Spear phishing:</b> Targeted messages tailored to a specific user or team.</li>
+      <li><b>Smishing &amp; Vishing:</b> Fraudulent SMS messages or calls requesting OTPs or card details.</li>
+    </ul>
+  </div>
+
+  <div id="signs" class="panel">
+    <h2>How to Spot Phishing</h2>
+    <ul>
+      <li>Misspelled or lookalike sender domains (for example, <code>paypa1-support.com</code>).</li>
+      <li>Artificial urgency such as account suspension within two hours.</li>
+      <li>Generic greetings where a personalized name is expected.</li>
+      <li>Unexpected <code>.zip</code>, <code>.exe</code>, or macro-enabled files.</li>
+      <li>An HTTPS padlock does not guarantee legitimacy; attackers also host phishing pages over HTTPS.</li>
+    </ul>
+  </div>
+
+  <div id="mail" class="panel">
+    <h2>Example</h2>
+    <div class="sample-mail">
+      From: IT Desk &lt;helpdesk@corp-verify-login.xyz&gt;<br>
+      Subject: Urgent password expiry notice<br><br>
+      Hi User,<br>
+      Your password expires today. Reset here: http://bit.ly/chk-pass<br><br>
+      Thanks,<br>
+      Support
+    </div>
+    <p>Indicators present: lookalike domain, shortened URL, generic greeting, and fabricated urgency.</p>
+  </div>
+
+  <div id="tips" class="panel">
+    <h2>Basic Defense</h2>
+    <ul>
+      <li>Enable MFA / 2FA on all accounts.</li>
+      <li>Navigate via bookmarks or official domains instead of embedded links.</li>
+      <li>Never share one-time passwords (OTPs).</li>
+      <li>Verify unusual requests out-of-band via phone or an internal directory.</li>
+    </ul>
+  </div>
+
+  <div id="test" class="panel">
+    <h2>Quick Quiz</h2>
+    <form id="quiz">
+      <div class="q-box">
+        <p>1. You receive an account-lock notice from <code>alerts@amaz0n-help.net</code>. What do you do?</p>
+        <label><input type="radio" name="q1" value="a"> Click the link and sign in</label><br>
+        <label><input type="radio" name="q1" value="b"> Report it and open the official site directly</label><br>
+        <label><input type="radio" name="q1" value="c"> Reply to ask if it is legitimate</label>
+      </div>
+
+      <div class="q-box">
+        <p>2. Does an HTTPS padlock guarantee a website is legitimate?</p>
+        <label><input type="radio" name="q2" value="a"> Yes</label><br>
+        <label><input type="radio" name="q2" value="b"> No, phishing sites also use HTTPS</label>
+      </div>
+
+      <div class="q-box">
+        <p>3. Which tactic is commonly used to rush victims?</p>
+        <label><input type="radio" name="q3" value="a"> Urgency and fear</label><br>
+        <label><input type="radio" name="q3" value="b"> Routine scheduled maintenance notices</label>
+      </div>
+
+      <button type="button" onclick="checkQuiz()">Check Score</button>
+    </form>
+    <div id="scoreOutput"></div>
+  </div>
+
+  <script>
+    function openTab(name, el) {
+      var panels = document.getElementsByClassName("panel");
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove("active");
+      }
+
+      var btns = document.querySelectorAll(".tabs button");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove("active");
+      }
+
+      document.getElementById(name).classList.add("active");
+      el.classList.add("active");
+    }
+
+    function checkQuiz() {
+      var score = 0;
+      var q1 = document.querySelector('input[name="q1"]:checked');
+      var q2 = document.querySelector('input[name="q2"]:checked');
+      var q3 = document.querySelector('input[name="q3"]:checked');
+
+      if (q1 && q1.value === "b") score++;
+      if (q2 && q2.value === "b") score++;
+      if (q3 && q3.value === "a") score++;
+
+      document.getElementById("scoreOutput").innerText = "Score: " + score + " / 3";
+    }
+  </script>
+</body>
+</html>
